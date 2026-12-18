@@ -1,0 +1,27 @@
+/* Opening logo: Liquid Glass Logo Reveal on one flat wine colour, then a soft blur into the page */
+.va-logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #380012;
+  filter: blur(0);
+  opacity: 1;
+  transition: opacity 0.9s cubic-bezier(.4, 0, .2, 1), filter 0.9s cubic-bezier(.4, 0, .2, 1);
+}
+.va-logo-intro--out { opacity: 0; filter: blur(18px); pointer-events: none; }
+/* Utilities the component's own classes use (Tailwind equivalents) */
+.va-logo-intro .relative { position: relative; }
+.va-logo-intro .isolate { isolation: isolate; }
+.va-logo-intro .cursor-pointer { cursor: pointer; }
+.va-logo-intro .overflow-hidden { overflow: hidden; }
+.va-logo-intro .select-none { user-select: none; -webkit-user-select: none; }
+.va-logo-intro .absolute { position: absolute; }
+.va-logo-intro .inset-0 { inset: 0; }
+.va-logo-intro .m-auto { margin: auto; }
+.va-logo-intro .block { display: block; }
+html.va-intro-on, html.va-intro-on body { overflow: hidden; }
+html.va-intro-on #root { filter: blur(14px); }
+#root.va-intro-unblur { filter: blur(14px); }
+#root.va-intro-unblur--go { filter: blur(0); transition: filter 0.9s cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .va-logo-intro { display: none; } }
+html.va-intro-on body::after { content: ""; position: fixed; inset: 0; z-index: 89; background: #380012; pointer-events: none; }
