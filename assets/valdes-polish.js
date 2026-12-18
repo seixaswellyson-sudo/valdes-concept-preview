@@ -17,6 +17,9 @@
   var ST = window.ScrollTrigger;
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var phoneQuery = window.matchMedia ? window.matchMedia('(max-width: 639px)') : null;
+  var mobileEntry = function (desktopStart) {
+    return function () { return window.matchMedia('(max-width: 767px)').matches ? 'top bottom' : desktopStart; };
+  };
   var reduce = function () { return !!(reduceQuery && reduceQuery.matches); };
   var isPhone = function () { return !!(phoneQuery && phoneQuery.matches); };
 
@@ -271,7 +274,7 @@
         duration: 0.85,
         stagger: 0.09,
         ease: 'power3.out',
-        scrollTrigger: { trigger: steps[0].parentNode, start: 'top 80%', once: true }
+        scrollTrigger: { trigger: steps[0].parentNode, start: mobileEntry('top 80%'), once: true }
       }
     );
   }
@@ -715,7 +718,7 @@
         ease: 'power3.out',
         // Elements at the very bottom of the page can never reach 88% of the
         // viewport, so they start as soon as they enter it.
-        scrollTrigger: { trigger: entry.el, start: entry.el.closest('footer') ? 'top bottom-=8' : 'top 88%', once: true }
+        scrollTrigger: { trigger: entry.el, start: entry.el.closest('footer') ? 'top bottom-=8' : mobileEntry('top 88%'), once: true }
       }
     );
   }

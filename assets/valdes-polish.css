@@ -549,3 +549,5 @@ html { scrollbar-color: #5a1029 #2a000d; }
   background: linear-gradient(180deg, #24000c28, #24000c55 57%, #24000cc4);
   pointer-events: none;
 }
+
+@media(max-width:767px){.nav[data-scrolled=true]{background:#2a000d}.nav .nav__glass,.nav[data-scrolled=true] .nav__glass{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.nav .nav__glass::after{content:none}}@media(prefers-reduced-motion:no-preference){.glass-reveal{animation:va-open 1.04s both}.glass-reveal .glass21::before{animation:va-mark 1.04s both}}@keyframes va-mark{0%{opacity:0;transform:translateY(8%) scale(.96);clip-path:inset(52% 0 40% 0);animation-timing-function:cubic-bezier(.19,1,.22,1)}44%,61%{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0)}100%{opacity:0;transform:translateY(-5%) scale(1.025);clip-path:inset(0)}}@keyframes va-open{0%,58%{clip-path:inset(0);animation-timing-function:cubic-bezier(.7,0,.26,1)}100%{clip-path:inset(100% 0 0 0)}}
