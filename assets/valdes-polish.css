@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Valdes & Associates, A.P.C. — concept polish layer
+   Loaded after the compiled app styles. Keeps the editorial layout, the
+   gallery and every working motion effect, and applies the brief palette:
+   wine #380012, warm ivory #F7F0D8, muted gold #C9A15A.
+   ========================================================================== */
+
+:root {
+  --ink: #380012;
+  --ink-deep: #2a000d;
+  --wine: #380012;
+  --focus-ring: 0 0 0 3px #c9a15a, 0 0 0 6px #2a000d;
+}
+
+/* ---------- 1. Intro: only the real Valdes logo, centred on solid wine ---------- */
+/* The custom ring-and-dot pointer follower is removed: it covered menu items
+   and the footer. Visitors keep the normal system cursor. */
+.cursor { display: none !important; }
+
+.glass-reveal {
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  border-radius: 0 !important;
+  background: #380012 !important;
+  z-index: 80 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+.glass-reveal .glass21 {
+  position: relative !important;
+  inset: auto !important;
+  width: min(70vmin, 380px) !important;
+  height: min(70vmin, 380px) !important;
+  border-radius: 0 !important;
+  background: #380012 !important;
+}
+/* The logo PNG sits on black. Screen blending drops the black so only the
+   white V&A mark shows on the solid wine field. */
+.glass-reveal .glass21::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/va-monogram.png") center / 88% auto no-repeat;
+  mix-blend-mode: screen;
+}
+.glass-reveal .glass21 canvas,
+.glass-reveal .glass21__fallback { display: none !important; }
+
+/* ---------- 2. Palette: wine #380012, warm ivory #F7F0D8, muted gold #C9A15A ---------- */
+html, body { background: #2a000d; }
+
+.theme-ink {
+  --surface: #380012;
+  background: linear-gradient(#380012 0%, #2a000d 100%);
+}
+.theme-bordeaux {
+  --surface: #380012;
+  background:
+    radial-gradient(90% 80% at 88% 12%, #c9a15a2e 0%, #38001200 55%),
+    linear-gradient(160deg, #4a0b1e 0%, #380012 55%, #2a000d 100%);
+}
+.hero {
+  --surface: #380012;
+  background:
+    radial-gradient(120% 90% at 82% 30%, #6a1431 0%, #38001200 58%),
+    radial-gradient(90% 70% at 8% 0%, #c9a15a24 0%, #38001200 60%),
+    linear-gradient(#380012 0%, #2a000d 100%);
+}
+.about__art {
+  --surface: #380012;
+  background:
+    radial-gradient(90% 90% at 80% 10%, #c9a15a33, #0000 60%),
+    linear-gradient(155deg, #380012 0%, #2a000d 100%);
+}
+.attorney__emblem {
+  --surface: #380012;
+  background:
+    radial-gradient(70% 70% at 50% 42%, #6a1431a6, #0000 70%),
+    linear-gradient(160deg, #380012 0%, #2a000d 100%);
+}
+.card {
+  --surface: #380012;
+  background: linear-gradient(#42081beb 0%, #2a000deb 100%);
+}
+.reputation__score {
+  --surface: #380012;
+  background: linear-gradient(160deg, #5a1130eb 0%, #380012f5 100%);
+}
+.footer { --surface: #2a000d; background: #2a000d; }
+.nav__glass { background: linear-gradient(#380012d9 0%, #24000bd9 100%); }
+
+/* Liquid nav indicator: warm the glass shader to muted gold */
+.nimbus-water {
+  filter: sepia(0.85) saturate(1.9) hue-rotate(340deg) brightness(1.05) contrast(1.02);
+}
+.nimbus-item { letter-spacing: 0.012em; }
+
+/* Side scene rail: no colour-difference shift (it turned gold into mint on wine) */
+.scene-rail {
+  mix-blend-mode: normal !important;
+  color: #f3e2b7;
+  text-shadow: 0 1px 10px #0a0206cc;
+}
+.scene-rail[data-tone="light"] {
+  color: #6a0f2a;
+  text-shadow: 0 0 10px #f7f0d8cc;
+}
+.scene-rail { transition: opacity 0.3s ease, visibility 0.3s ease; }
+.scene-rail[data-hidden="true"] { opacity: 0; visibility: hidden; }
+.scene-rail .scene-rail__line { background: currentColor; opacity: 0.38; }
+.scene-rail .scene-rail__item i { background: currentColor; opacity: 0.5; }
+.scene-rail .scene-rail__item em { opacity: 0.74; letter-spacing: 0.06em; font-size: 0.66rem; }
+.scene-rail .scene-rail__item[data-active="true"] i { background: currentColor; opacity: 1; }
+.scene-rail .scene-rail__item[data-active="true"] em { opacity: 1; }
+
+/* ---------- 3. Typography, spacing & readability ---------- */
+p, .lede, .card__body, .step p, .faq-item__panel p { text-wrap: pretty; }
+.display { letter-spacing: -0.016em; }
+.hero__title { letter-spacing: -0.022em; }
+.lede { line-height: 1.64; }
+.fine { color: #3a1d24d9; line-height: 1.62; }
+.theme-ink .fine, .theme-bordeaux .fine { color: #f7f0d8c4; }
+.kicker { letter-spacing: 0.19em; }
+.hero__eyebrow { letter-spacing: 0.18em; color: var(--gold-pale); }
+.hero__notice { color: #f7f0d8d1; letter-spacing: 0.025em; }
+.hero__stage-note { color: #f7f0d8c4; font-size: 0.82rem; }
+
+/* Micro labels: no visible label below 12px */
+.kicker__num, .card__tag, .about__art-label, .attorney__art-label,
+.about__fact dt, .attorney__fact dt, .arc__count, .step__of,
+.hero__notice, .assistant__note { font-size: 0.75rem; }
+.kicker__num { min-width: 2.2rem; padding: 0.22rem 0.5rem; letter-spacing: 0.06em; }
+.card__tag { padding: 0.3rem 0.68rem; letter-spacing: 0.15em; }
+.about__fact dt, .attorney__fact dt { color: #2a1017bd; }
+.step__of { color: #2a1017c4; }
+.brand__sub { letter-spacing: 0.14em; }
+.brand__name { letter-spacing: 0.002em; }
+@media (min-width: 1280px) {
+  .brand__sub { font-size: 0.68rem; letter-spacing: 0.12em; }
+}
+
+/* ---------- 4. Primary CTA: muted gold with dark wine text; focus & hover ---------- */
+.btn:active { transform: translateY(1px) scale(0.992); }
+.btn svg { flex: none; }
+
+.btn--primary,
+.hero .btn--primary,
+.consult__content .btn--primary {
+  --surface: #c9a15a;
+  color: #380012;
+  background: linear-gradient(135deg, #d6b16b 0%, #c9a15a 55%, #b88d44 100%);
+  border-color: #f7f0d866;
+  box-shadow: 0 14px 30px -16px #120006e6, inset 0 1px 0 #fffaf059;
+  letter-spacing: 0.015em;
+}
+.btn--primary:hover,
+.hero .btn--primary:hover,
+.consult__content .btn--primary:hover {
+  background: linear-gradient(135deg, #e2c17d 0%, #d4ae66 55%, #c39a50 100%);
+  color: #2a000d;
+  border-color: #f7f0d8cc;
+  box-shadow: 0 18px 34px -16px #120006f2, inset 0 1px 0 #fffaf070;
+}
+.btn--primary:active,
+.hero .btn--primary:active,
+.consult__content .btn--primary:active {
+  background: linear-gradient(135deg, #c9a15a 0%, #b88d44 100%);
+  color: #2a000d;
+}
+
+/* Keep the visible focus ring on controls that carry their own box-shadow */
+.btn:focus-visible, .btn--primary:focus-visible, .btn--outline:focus-visible,
+.icon-btn:focus-visible, .menu-btn:focus-visible, .nav__call:focus-visible,
+.faq-item__trigger:focus-visible, .card__link:focus-visible,
+.marquee-toggle:focus-visible, .footer__legal button:focus-visible,
+.footer__legal a:focus-visible, .contact-row__value:focus-visible {
+  box-shadow: var(--focus-ring) !important;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.card { transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease; }
+.card:hover {
+  border-color: #c9a15a66;
+  box-shadow: 0 30px 60px -34px #000000b3, inset 0 1px 0 #ffffff12;
+}
+.card__link { text-decoration: underline; text-decoration-color: #c9a15a66; text-underline-offset: 4px; }
+.card__link:hover { text-decoration-color: var(--gold-pale); }
+
+.step { transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease; }
+.step:hover { border-color: #3800123d; box-shadow: 0 26px 46px -34px #380012b3; }
+
+.nav__glass { box-shadow: 0 22px 48px -28px #120006d9, inset 0 1px 0 #f7f0d824; }
+
+html { scrollbar-color: #5a1029 #2a000d; }
+
+/* ---------- 5. Orbit Cards Hero: a few restrained San Diego images circling the monogram ---------- */
+.hero { isolation: isolate; }
+.hero__inner { z-index: 2; }
+
+.hero-orbit {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #c9a15a26;
+  border-radius: 50%;
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .hero-orbit { display: block; }
+}
+.hero-orbit__ring { position: absolute; inset: 0; will-change: transform; }
+.hero-orbit__card {
+  position: absolute;
+  width: var(--w, 128px);
+  aspect-ratio: var(--ar, 3 / 2);
+  transform: translate(-50%, -50%);
+}
+.hero-orbit__spin { width: 100%; height: 100%; will-change: transform; }
+.hero-orbit__spin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 1px solid #c9a15a8c;
+  box-shadow: 0 22px 44px -20px #120006e6, 0 0 0 4px #38001266;
+  opacity: 0.94;
+}
+
+/* ---------- 6. Scroll Gradient Reveal: rising hill at the gallery → attorney transition ---------- */
+.sgr {
+  position: relative;
+  height: clamp(104px, 12vw, 170px);
+  margin-bottom: -1px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2a000d 0%, #380012 55%, #4a0b1e 100%);
+}
+.sgr__hill {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -2px;
+  height: 150%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(180deg, #c9a15a 0%, #e7d5a8 20%, #f7f0d8 44%, #f7f0d8 100%);
+  box-shadow: 0 -26px 52px -20px #c9a15a59;
+  transform-origin: 50% 100%;
+  transform: translateY(0) scaleX(1.04);
+  will-change: transform;
+}
+
+/* ---------- 7. Edge Blur Marquee: pause control ---------- */
+.hero-marquee { position: relative; }
+
+.marquee-toggle {
+  position: absolute;
+  right: clamp(0.85rem, 3vw, 2.4rem);
+  bottom: 0.7rem;
+  z-index: 5;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem 0.4rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  background: #2a000dd9;
+  border: 1px solid #c9a15a66;
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+}
+.marquee-toggle:hover {
+  border-color: var(--gold-pale);
+  background: #380012eb;
+  transform: translateY(-1px);
+}
+.marquee-toggle__icon {
+  display: block;
+  flex: none;
+  width: 9px;
+  height: 10px;
+  background: currentColor;
+}
+.marquee-toggle[data-state="playing"] .marquee-toggle__icon {
+  background: linear-gradient(to right, currentColor 0 32%, transparent 32% 68%, currentColor 68% 100%);
+}
+.marquee-toggle[data-state="paused"] .marquee-toggle__icon {
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+@media (pointer: coarse) {
+  .marquee-toggle { padding: 0.5rem 1rem 0.5rem 0.85rem; }
+}
+
+/* ---------- 8. GSAP word reveal: runtime spans, never hidden by CSS alone ---------- */
+.vw { display: inline-block; vertical-align: baseline; }
+.vw-wrap { display: inline-block; vertical-align: baseline; }
+/* Solid gold on the split hero emphasis words: a gradient clipped to text
+   mis-renders while inline-block words are transformed in Chrome. */
+.hero__title em {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gold-light);
+}
+
+/* Popup Cards-inspired stand-up for the process steps (GSAP drives rotateX) */
+.steps { perspective: 1100px; }
+.step { transform-style: preserve-3d; backface-visibility: hidden; }
+
+/* ---------- 9. Small phones ---------- */
+@media (max-width: 440px) {
+  .nav__glass { gap: 0.3rem; }
+  .brand { gap: 0.4rem; }
+  .brand__name { font-size: 0.84rem; }
+  .menu-btn { padding-inline: 0.75rem; font-size: 0.82rem; }
+}
+@media (max-width: 359px) {
+  .nav__call { display: none !important; }
+  .nav__glass { padding: 0.4rem 0.4rem 0.4rem 0.5rem; }
+  .brand__mark { width: 34px; height: 34px; }
+  .brand__name { font-size: 0.86rem; }
+  .menu-btn { padding-inline: 0.72rem; gap: 0.35rem; }
+}
+@media (max-width: 639px) {
+  .sgr { height: 88px; }
+}
+
+/* ---------- 10. Header: fit at laptop and phone widths ---------- */
+/* 1120–1299px: the section menu used to spill over the phone number. Tighten
+   the items so the logo, menu, phone, CTA and Menu button sit in one row. */
+@media (min-width: 1120px) and (max-width: 1299px) {
+  .nav__glass { gap: 0.5rem; }
+  .brand { gap: 0.45rem; }
+  .brand__name { font-size: 0.94rem; }
+  .nav__water .nimbus-nav { padding-inline: 4px; }
+  .nav__water .nimbus-item { padding: 0 8px; gap: 4px; font-size: 13.5px; }
+  .nav__call { padding: 0 0.5rem; font-size: 0.86rem; }
+  .nav__cta { padding-inline: 0.85rem; font-size: 0.82rem; }
+}
+/* Below 768px the header has no room for the desktop CTA pill. The same link
+   stays in the Menu dialog and in the hero. */
+@media (max-width: 767px) {
+  .nav__cta { display: none !important; }
+}
+/* Up to 560px: show only the phone icon so the logo and Menu button fit. */
+@media (max-width: 560px) {
+  .nav__call span { display: none; }
+  .nav__call { min-width: 44px; justify-content: center; padding: 0 0.5rem; }
+}
+
+/* ---------- 11. Halftone wordmark footer ---------- */
+.footer { padding-bottom: 0; }
+
+.hwf-root {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(2rem, 4.5vw, 3.75rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: #2a000d;
+  color: #f7f0d8;
+  border-top: 1px solid #ead7a624;
+  -webkit-font-smoothing: antialiased;
+}
+.hwf-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.hwf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 26px clamp(20px, 3vw, 44px);
+  padding-top: clamp(26px, 3.4vw, 44px);
+}
+.hwf-brand__name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  color: #f7f0d8;
+}
+.hwf-brand__meta {
+  display: block;
+  max-width: 24em;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f7f0d8a6;
+}
+.hwf-col h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.hwf-col ul { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+.hwf-col li { color: #f7f0d8c2; font-size: 0.92rem; line-height: 1.5; }
+.hwf-col a, .hwf-up {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #f7f0d8db;
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: color 0.25s ease, background-size 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.hwf-col a:hover, .hwf-up:hover { color: var(--gold-pale); background-size: 100% 1px; }
+.hwf-col a:focus-visible, .hwf-up:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+  border-radius: 6px;
+  color: var(--gold-pale);
+}
+.hwf-col a.hwf-break { overflow-wrap: anywhere; }
+.hwf-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: clamp(16px, 2.4vw, 28px);
+  padding-top: 6px;
+  border-top: 1px solid #ead7a624;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f7f0d8a6;
+}
+.hwf-up { gap: 0.4em; color: #f7f0d8d1; cursor: pointer; }
+.hwf-mark {
+  position: relative;
+  height: clamp(110px, 23vw, 560px);
+  overflow: hidden;
+}
+.hwf-mark canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.hwf-fallback {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 25vw;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #f7f0d8d9;
+  pointer-events: none;
+  user-select: none;
+}
+.hwf-root[data-ready="true"] .hwf-fallback { display: none; }
+.hwf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Below 1200px the four-column row gets too tight (the email breaks mid-word),
+   so the brand and contact rows take the full width and the two link lists sit
+   side by side. */
+@media (max-width: 1199px) {
+  .hwf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 22px; }
+  .hwf-brand { grid-column: 1 / -1; }
+  .hwf-col--visit { grid-column: 1 / -1; }
+}
+@media (pointer: coarse) {
+  .hwf-col a, .hwf-up { min-height: 44px; min-width: 44px; }
+}
+
+/* ---------- 12. Reduced motion: readable static version ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glass-reveal { display: none !important; }
+  .marquee-toggle { display: none !important; }
+  .hero-orbit { display: none !important; }
+  .sgr__hill { transform: none !important; }
+  .vw, .vw-wrap { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hwf-col a, .hwf-up { transition: none; }
+}
+
+
+/* Final private review: contain the original water animation in its pill. */
+.nimbus-water { max-width: none; clip-path: inset(14px round 999px); }
+.nimbus-nav { overflow: hidden; }
+.arc__card[hidden] { display: none; }
+
+/* One footer: preserve the React-managed legal controls and assistant. */
+.footer:has(> .hwf-root) { display: grid; }
+.footer > .hwf-root { display: contents; }
+.footer > .hwf-root > .hwf-inner { order: 1; }
+.footer > .shell { order: 2; }
+.footer > .hwf-root > .hwf-mark { order: 3; }
+.footer > .shell > .footer__bottom { margin-top: 1rem; padding-top: 1rem; }
+.footer > .shell > .footer__assistant { margin-top: 1rem; }
+
+/* Illustrative city photos, behind the existing artwork rather than a portrait. */
+.about__art, .attorney__emblem { position: relative; isolation: isolate; overflow: hidden; }
+.va-context-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .57; }
+.about__art .va-context-photo { object-position: center 44%; }
+.attorney__emblem .va-context-photo { object-position: center 41%; }
+.about__art:has(.va-context-photo)::before, .attorney__emblem:has(.va-context-photo)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, #24000c28, #24000c55 57%, #24000cc4);
+  pointer-events: none;
+}
