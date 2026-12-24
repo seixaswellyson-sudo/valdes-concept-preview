@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10080b">
+  <meta name="description" content="Modo de gravação desktop 16:9 da prévia de design não oficial Valdes &amp; Associates.">
+  <title>Valdes v19 | Gravação desktop 16:9</title>
+  <link rel="icon" href="./valdes-favicon.png">
+  <style>
+    :root{color-scheme:dark;background:#10080b;font-family:system-ui,sans-serif}*{box-sizing:border-box}
+    body{margin:0;overflow:hidden}#stage{position:fixed;inset:0;display:grid;place-items:center;background:#10080b}
+    #viewport{position:relative;overflow:hidden;background:#1d070c}
+    iframe{position:absolute;inset:0;border:0;width:1024px;height:576px;display:block;transform-origin:top left;background:#1d070c}
+    #intro{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#10080b;color:#f7f0d8;padding:20px;text-align:center}
+    #intro[hidden],[hidden]{display:none!important}h1{margin:0 0 8px;font-size:clamp(22px,4.6vw,36px)}p{max-width:38ch;margin:0 auto 16px;font-size:clamp(12px,2.6vw,16px);line-height:1.4}
+    button{border:1px solid #bf9662;border-radius:8px;padding:10px 18px;background:#f0d5ab;color:#210a11;font:600 15px system-ui;min-height:44px;cursor:pointer}
+    #skip{display:block;margin:4px auto 0;border:0;background:transparent;color:#f7f0d8;text-decoration:underline} small{display:block;margin-top:10px;font-size:11px;color:#d1bfb5}
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <div id="viewport"></div>
+    <div id="intro"><div>
+      <h1>Desktop 16:9</h1>
+      <div id="choose">
+        <p>Vire o celular de lado e use o Chrome normal. Entre em tela cheia antes de gravar.</p>
+        <button type="button" id="fullscreen">1. Entrar em tela cheia</button>
+        <button type="button" id="skip">Continuar sem tela cheia</button>
+      </div>
+      <div id="ready" hidden>
+        <p id="guidance" aria-live="polite"></p>
+        <button type="button" id="start">2. Abrir para gravar</button>
+      </div>
+      <small>Valdes v19 · Prévia de design não oficial.</small>
+    </div></div>
+  </main>
+  <noscript><style>#choose{display:none}</style><div style="position:fixed;z-index:2;inset:auto 0 12%;text-align:center">Ative JavaScript para gravar ou <a style="color:#f7f0d8" href="./v19.html">abra a versão normal</a>.</div></noscript>
+  <script>
+    const stage=document.querySelector('#stage'), viewport=document.querySelector('#viewport'), intro=document.querySelector('#intro');
+    const width=1024,height=576; let scale=1, frame;
+    function fit(){
+      const r=stage.getBoundingClientRect();
+      scale=Math.min(r.width/width,r.height/height);
+      viewport.style.width=`${width*scale}px`;
+      viewport.style.height=`${height*scale}px`;
+      if(frame) frame.style.transform=`scale(${scale})`;
+    }
+    new ResizeObserver(fit).observe(stage);
+    fit();
+    const choose=document.querySelector('#choose'), ready=document.querySelector('#ready'), guidance=document.querySelector('#guidance');
+    const fullscreen=document.querySelector('#fullscreen'), start=document.querySelector('#start');
+    // Keep the v19 page unloaded until the take starts, so its opening does not run under the Chrome notice.
+    function prepare(message){
+      guidance.textContent=message;choose.hidden=true;ready.hidden=false;start.focus();
+    }
+    fullscreen.addEventListener('click',async()=>{
+      if(innerWidth<=innerHeight){
+        document.querySelector('#choose p').textContent='Vire o celular de lado antes de entrar em tela cheia. No notebook, aumente a janela.';
+        return;
+      }
+      if(!stage.requestFullscreen){
+        prepare('O navegador não permite tela cheia aqui. Inicie a gravação e só então toque no botão.');
+        return;
+      }
+      try{
+        fullscreen.disabled=true;
+        await stage.requestFullscreen();
+        prepare('Espere o aviso de tela cheia sumir. Comece a gravar e toque no botão abaixo.');
+      }catch{
+        prepare('O navegador não abriu em tela cheia. Inicie a gravação e só então toque no botão.');
+      }finally{fullscreen.disabled=false;}
+    });
+    document.querySelector('#skip').addEventListener('click',()=>prepare('Inicie a gravação e só então toque no botão.'));
+    start.addEventListener('click',()=>{
+      frame=document.createElement('iframe');
+      frame.title='Valdes & Associates: preview desktop 16:9';
+      frame.style.transform=`scale(${scale})`;
+      frame.src='./v19.html';
+      viewport.replaceChildren(frame);
+      frame.focus({preventScroll:true});
+      intro.hidden=true;
+    }, {once:true});
+  </script>
+</body>
+</html>
